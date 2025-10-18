@@ -2,16 +2,16 @@ import React, { useState, useEffect, useRef } from "react";
 import "./LoveLetter.css";
 
 const messages = [
-  "Hi babycakes 💖",
-  "Good luck on your test. You got this.",
-  "You’ve been working so hard, and I’m really proud of you.",
-  "Please don't overthink about the result. The result doesn't determine the end of the world hehe.",
-  "Please keep being happy. I keep thinking about your smile when you're happy. I always miss your smile :3",
-  "I know I look like a dork making this website, but I still want to make this. You know I'm a retard and silly goose :p",
-  "Let's call after your test is over :3",
-  "You’ve got this, my pookiebear. I believe in you — always.",
-  "– Yours, Slavgas 💕",
-  "p.s. now stop reading this and call me :3",
+  "Hii babycakes 💖",
+  " Good luck on your test. You got this.",
+  " You’ve been working so hard, and I’m really proud of you.",
+  " Please don't overthink about the result. The result doesn't determine the end of the world hehe.",
+  " Please keep being happy. I keep thinking about your smile when you're happy. I always miss your smile :3",
+  " Let's call after your test is over :3",
+  " You’ve got this, my pookiebear. I believe in you — always.",
+  " Slavgas 💕",
+  " I know I look like a dork making this website, but I still want to make this. You know I'm a retard and silly goose :p",
+  " p.s. now stop reading this and call me :3",
 ];
 
 const LoveLetter = () => {
@@ -20,32 +20,39 @@ const LoveLetter = () => {
   const charIndex = useRef(0);
   const timeoutRef = useRef(null);
 
+  // Split the current message into an array of characters
+  const getChars = (msg) => [...msg];
+
   useEffect(() => {
     const typeNextChar = () => {
-      const currentMessage = messages[messageIndex.current];
+      if (messageIndex.current >= messages.length) return;
 
-      // stop typing when no more messages
-      if (!currentMessage) return;
+      const currentChars = getChars(messages[messageIndex.current]);
 
-      // still typing within current message
-      if (charIndex.current < currentMessage.length) {
-        setDisplayedText((prev) => prev + currentMessage[charIndex.current]);
+      if (charIndex.current < currentChars.length) {
+        setDisplayedText((prev) =>
+          (prev + currentChars[charIndex.current]).replace("undefined", "")
+        );
         charIndex.current += 1;
         timeoutRef.current = setTimeout(typeNextChar, 40);
       } else {
-        // move to next message after a short pause
+        // move to next message after pause
         messageIndex.current += 1;
         charIndex.current = 0;
-        timeoutRef.current = setTimeout(() => {
-          if (messageIndex.current < messages.length) {
-            setDisplayedText((prev) => prev + "\n\n");
+
+        if (messageIndex.current < messages.length) {
+          timeoutRef.current = setTimeout(() => {
+            setDisplayedText((prev) =>
+              (prev + "\n\n").replace("undefined", "")
+            );
             typeNextChar();
-          }
-        }, 800);
+          }, 800);
+        }
       }
     };
 
     typeNextChar();
+
     return () => clearTimeout(timeoutRef.current);
   }, []);
 
