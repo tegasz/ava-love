@@ -1,0 +1,30 @@
+.love-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #ffe6f0; /* soft pastel pink */
+  font-family: 'Arial', sans-serif;
+  padding: 20px;
+  text-align: center;
+}
+
+.love-text {
+  white-space: pre-wrap;
+  font-size: 1.2rem;
+  color: #d63384;
+  font-weight: 1000;
+}
+
+.hearts {
+  margin-top: 20px;
+  font-size: 2rem;
+  animation: floatHearts 2s infinite alternate;
+}
+
+@keyframes floatHearts {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
